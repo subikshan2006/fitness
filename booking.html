@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — FORGE FITNESS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="booking-page">
+
+<div id="page-loader" class="page-loader">
+  <div class="loader-ring"></div>
+  <div style="font-family:var(--font-display);letter-spacing:4px;color:var(--gold)">FORGE</div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- ─── LAYOUT ─── -->
+<div class="booking-layout">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <h2>FORGE<span>.</span></h2>
+      <small>Member Portal</small>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">My Account</div>
+      <div class="sidebar-link active">
+        <span class="icon">🏋️</span> Book Session
+      </div>
+      <div class="sidebar-link" onclick="document.getElementById('latest-booking-section').scrollIntoView({behavior:'smooth'})">
+        <span class="icon">📅</span> My Bookings
+      </div>
+      <div class="sidebar-link" onclick="document.getElementById('payment-section').scrollIntoView({behavior:'smooth'})">
+        <span class="icon">💳</span> Payment Status
+      </div>
+      <div class="sidebar-section-label">General</div>
+      <a href="index.html" class="sidebar-link">
+        <span class="icon">🌐</span> Website
+      </a>
+      <div class="sidebar-link" id="logout-btn">
+        <span class="icon">🚪</span> Logout
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="profile-avatar-sidebar">M</div>
+        <div>
+          <div class="sidebar-user-name" id="profile-name-sidebar">Member</div>
+          <div class="sidebar-user-role">Member</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <main class="booking-main">
+
+    <!-- Mobile top bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <button onclick="document.getElementById('sidebar').classList.toggle('open')" class="btn btn-ghost btn-sm" id="sidebar-toggle" style="display:none">☰</button>
+      <div style="font-family:var(--font-display);letter-spacing:3px;font-size:1.2rem">FORGE<span style="color:var(--gold)">.</span></div>
+      <div></div>
+    </div>
+
+    <!-- ─── PROFILE CARD ─── -->
+    <div class="profile-card">
+      <div class="profile-avatar-lg" id="profile-avatar">M</div>
+      <div style="flex:1">
+        <div class="profile-name" id="profile-name">Loading...</div>
+        <div class="profile-meta">
+          <span class="profile-tag" id="profile-plan">—</span>
+          <span class="badge" id="profile-status">—</span>
+          <span style="font-size:0.82rem;color:var(--text-muted)" id="profile-joined">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PAYMENT STATUS ─── -->
+    <div id="payment-section">
+      <div id="payment-status-bar" class="payment-status-bar paid">
+        <span style="font-size:1.5rem">⏳</span>
+        <div>Loading payment status...</div>
+      </div>
+    </div>
+
+    <!-- ─── BOOKING GRID ─── -->
+    <div class="booking-grid">
+      <div>
+
+        <!-- ─── BOOK NEW SESSION ─── -->
+        <div class="card" style="margin-bottom:24px">
+          <div style="font-family:var(--font-display);font-size:1.4rem;letter-spacing:2px;margin-bottom:20px">BOOK A <span class="gold-text">SESSION</span></div>
+
+          <!-- Time Slots -->
+          <div style="margin-bottom:24px">
+            <div style="font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Select Time Slot</div>
+            <div class="slot-grid" id="slots-wrap">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Trainers -->
+          <div style="margin-bottom:24px">
+            <div style="font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Choose Your Trainer</div>
+            <div class="trainer-grid" id="trainers-wrap">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Plan Selection -->
+          <div style="margin-bottom:24px">
+            <div style="font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Membership Plan</div>
+            <div class="slot-grid" id="plans-wrap">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ─── LATEST BOOKING ─── -->
+        <div class="card" id="latest-booking-section">
+          <div style="font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px;margin-bottom:16px">LAST <span class="gold-text">BOOKING</span></div>
+          <div id="latest-booking">Loading...</div>
+        </div>
+
+      </div>
+
+      <!-- ─── SUMMARY SIDEBAR ─── -->
+      <div>
+        <div class="booking-summary">
+          <div class="summary-title">BOOKING <span class="gold-text">SUMMARY</span></div>
+
+          <div class="summary-row">
+            <span class="summary-label">📅 Time Slot</span>
+            <span id="sum-slot">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">🧑‍🏫 Trainer</span>
+            <span id="sum-trainer">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">📋 Plan</span>
+            <span id="sum-plan">—</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span class="amount" id="sum-price">—</span>
+          </div>
+
+          <button id="book-btn" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:20px">
+            Confirm Booking →
+          </button>
+
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:12px;text-align:center">
+            Bookings open until midnight. Slots are first-come, first-served.
+          </div>
+        </div>
+
+        <!-- ─── BOOKING CONFIRMATION ─── -->
+        <div id="booking-confirm" class="booking-confirm hidden">
+          <div class="confirm-icon">🎉</div>
+          <div class="confirm-title">BOOKED!</div>
+          <div class="confirm-text">Your session has been confirmed:</div>
+          <div id="confirm-detail" style="font-weight:700;margin-top:8px;color:var(--green)"></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:16px" onclick="document.getElementById('booking-confirm').classList.add('hidden')">Book Another →</button>
+        </div>
+
+        <!-- Gym Reminders -->
+        <div class="card card-gold" style="margin-top:24px;padding:20px">
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Gym Reminders 💪</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);line-height:2">
+            ✓ Arrive 10 mins early<br>
+            ✓ Bring your water bottle<br>
+            ✓ Wipe equipment after use<br>
+            ✓ Wear proper footwear<br>
+            ✓ Follow trainer instructions
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Sync sidebar avatar / name
+    const session = DB ? DB.getSession() : null;
+    if (session) {
+      const sideAvatar = document.getElementById('profile-avatar-sidebar');
+      const sideName   = document.getElementById('profile-name-sidebar');
+      if (sideAvatar) sideAvatar.textContent = session.name ? session.name.charAt(0) : 'M';
+      if (sideName)   sideName.textContent   = session.name || session.username;
+    }
+    // Show sidebar toggle on mobile
+    const tog = document.getElementById('sidebar-toggle');
+    if (tog && window.innerWidth <= 1024) tog.style.display = 'flex';
+  });
+</script>
+</body>
+</html>

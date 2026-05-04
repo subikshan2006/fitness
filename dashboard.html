@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — FORGE FITNESS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="dashboard-page">
+
+<div id="page-loader" class="page-loader">
+  <div class="loader-ring"></div>
+  <div style="font-family:var(--font-display);letter-spacing:4px;color:var(--gold)">LOADING</div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- ─── LAYOUT ─── -->
+<div class="dash-layout">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <h2>FORGE<span>.</span></h2>
+      <small>Admin Console</small>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <div class="sidebar-link active" data-panel="overview">
+        <span class="icon">📊</span> Overview
+      </div>
+      <div class="sidebar-link" data-panel="members">
+        <span class="icon">👥</span> Members
+      </div>
+      <div class="sidebar-link" data-panel="due">
+        <span class="icon">⚠️</span> Due List
+        <span id="notif-badge" class="badge badge-unpaid hidden" style="margin-left:auto;font-size:0.7rem"></span>
+      </div>
+      <div class="sidebar-section-label">System</div>
+      <a href="index.html" class="sidebar-link">
+        <span class="icon">🌐</span> Website
+      </a>
+      <div class="sidebar-link" id="logout-btn">
+        <span class="icon">🚪</span> Logout
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name">Admin</div>
+          <div class="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="dash-main">
+
+    <!-- Mobile top bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <button onclick="document.getElementById('sidebar').classList.toggle('open')" class="btn btn-ghost btn-sm" style="display:none" id="sidebar-toggle">☰ Menu</button>
+      <div style="font-family:var(--font-display);letter-spacing:3px;font-size:1.2rem">FORGE<span style="color:var(--gold)">.</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm notif-btn" onclick="document.querySelector('[data-panel=due]').click()">
+          🔔 <span id="notif-badge2"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── OVERDUE ALERT BANNER ── -->
+    <div id="overdue-banner" class="alert-banner hidden" style="margin-bottom:24px"></div>
+
+    <!-- ─── PANEL: OVERVIEW ─── -->
+    <div id="panel-overview" class="dash-panel active">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">OVERVIEW</div>
+          <div class="dash-subtitle">Real-time fitness center analytics</div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-family:var(--font-mono)" id="current-time"></div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid" style="margin-bottom:32px">
+        <div class="stat-card">
+          <div class="stat-icon gold">👥</div>
+          <div>
+            <div class="stat-label">Total Members</div>
+            <div class="stat-value gold-text" id="stat-total">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div>
+            <div class="stat-label">Paid Members</div>
+            <div class="stat-value" style="color:var(--green)" id="stat-paid">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">⚠️</div>
+          <div>
+            <div class="stat-label">Pending Dues</div>
+            <div class="stat-value" style="color:var(--red)" id="stat-unpaid">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">💰</div>
+          <div>
+            <div class="stat-label">Total Due Amount</div>
+            <div class="stat-value" style="color:var(--red);font-size:1.4rem" id="stat-due">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan breakdown -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
+        <div class="card">
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px">Plan Distribution</div>
+          <div id="plan-breakdown"></div>
+        </div>
+        <div class="card">
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px">Quick Actions</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn btn-gold" onclick="document.querySelector('[data-panel=members]').click();setTimeout(()=>document.getElementById('add-member-btn').click(),100)">+ Add New Member</button>
+            <button class="btn btn-outline" onclick="document.querySelector('[data-panel=due]').click()">View Due List</button>
+            <a href="index.html" class="btn btn-ghost" style="justify-content:center">🌐 View Website</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent members -->
+      <div class="card">
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px">Recent Members</div>
+        <div id="recent-members-list"></div>
+      </div>
+    </div>
+
+    <!-- ─── PANEL: MEMBERS ─── -->
+    <div id="panel-members" class="dash-panel">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">MEMBERS</div>
+          <div class="dash-subtitle">Manage all gym memberships</div>
+        </div>
+        <button id="add-member-btn" class="btn btn-gold">+ Add Member</button>
+      </div>
+
+      <!-- Table controls -->
+      <div class="table-controls">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="member-search" class="form-control" placeholder="Search by name, phone, email..." />
+        </div>
+        <select id="status-filter" class="form-control" style="width:auto">
+          <option value="all">All Status</option>
+          <option value="paid">Paid</option>
+          <option value="unpaid">Unpaid</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Phone</th>
+              <th>Plan</th>
+              <th>Last Paid</th>
+              <th>Status</th>
+              <th>Due Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="members-tbody">
+            <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── PANEL: DUE LIST ─── -->
+    <div id="panel-due" class="dash-panel">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">DUE LIST</div>
+          <div class="dash-subtitle">Members with pending or overdue payments</div>
+        </div>
+      </div>
+
+      <div id="overdue-banner2" class="alert-banner" style="margin-bottom:20px;display:none"></div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Plan</th>
+              <th>Last Payment</th>
+              <th>Due Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="due-tbody">
+            <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── ADD/EDIT MEMBER MODAL ─── -->
+<div id="member-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">ADD MEMBER</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <form id="member-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-name">Full Name *</label>
+          <input type="text" id="f-name" class="form-control" placeholder="John Doe" />
+          <span id="f-name-err" class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="f-phone">Phone *</label>
+          <input type="tel" id="f-phone" class="form-control" placeholder="9876543210" />
+          <span id="f-phone-err" class="form-error"></span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-email">Email *</label>
+        <input type="email" id="f-email" class="form-control" placeholder="member@email.com" />
+        <span id="f-email-err" class="form-error"></span>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-plan">Plan *</label>
+          <select id="f-plan" class="form-control">
+            <option value="">Select Plan</option>
+            <option value="monthly">Monthly — ₹1,499</option>
+            <option value="quarterly">Quarterly — ₹3,999</option>
+            <option value="yearly">Yearly — ₹11,999</option>
+          </select>
+          <span id="f-plan-err" class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="f-status">Payment Status</label>
+          <select id="f-status" class="form-control">
+            <option value="unpaid">Unpaid</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-join">Join Date</label>
+          <input type="date" id="f-join" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="f-lastpaid">Last Paid Date</label>
+          <input type="date" id="f-lastpaid" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-due">Due Amount (₹)</label>
+        <input type="number" id="f-due" class="form-control" placeholder="0" min="0" />
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-ghost" onclick="document.getElementById('member-modal').classList.add('hidden');document.body.style.overflow=''">Cancel</button>
+        <button type="submit" class="btn btn-gold">Save Member →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+// Dashboard-specific extras
+document.addEventListener('DOMContentLoaded', () => {
+  // Real-time clock
+  const timeEl = document.getElementById('current-time');
+  const updateTime = () => {
+    if (timeEl) timeEl.textContent = new Date().toLocaleString('en-IN', {
+      weekday:'short', day:'numeric', month:'short', year:'numeric',
+      hour:'2-digit', minute:'2-digit'
+    });
+  };
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // Render plan breakdown
+  renderPlanBreakdown();
+  renderRecentMembers();
+
+  // Mobile sidebar toggle
+  const toggle = document.getElementById('sidebar-toggle');
+  if (toggle) toggle.style.display = 'flex';
+});
+
+function renderPlanBreakdown() {
+  const wrap = document.getElementById('plan-breakdown');
+  if (!wrap) return;
+  const members = DB ? DB.getMembers() : [];
+  const plans = { monthly: 0, quarterly: 0, yearly: 0 };
+  members.forEach(m => { if (plans[m.plan] !== undefined) plans[m.plan]++; });
+  const total = members.length || 1;
+  wrap.innerHTML = Object.entries(plans).map(([plan, count]) => {
+    const pct = Math.round((count / total) * 100);
+    const names = { monthly:'Monthly', quarterly:'Quarterly', yearly:'Yearly' };
+    return `
+    <div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px">
+        <span>${names[plan]}</span>
+        <span style="color:var(--gold)">${count} members</span>
+      </div>
+      <div style="height:6px;background:var(--border);border-radius:3px">
+        <div style="height:6px;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:3px;width:${pct}%;transition:width 1s ease"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderRecentMembers() {
+  const wrap = document.getElementById('recent-members-list');
+  if (!wrap) return;
+  const members = DB ? DB.getMembers().slice(-5).reverse() : [];
+  if (!members.length) { wrap.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem">No members yet.</p>'; return; }
+  wrap.innerHTML = members.map(m => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dim),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:#000">${m.name.charAt(0)}</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem">${m.name}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted)">${m.phone}</div>
+        </div>
+      </div>
+      <span class="badge badge-${m.status}">${m.status.toUpperCase()}</span>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>

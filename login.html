@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — FORGE FITNESS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="login-page">
+
+<div id="page-loader" class="page-loader">
+  <div class="loader-ring"></div>
+  <div style="font-family:var(--font-display);letter-spacing:4px;color:var(--gold)">FORGE</div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- Background grid -->
+<div style="position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0"></div>
+
+<div class="login-page" style="position:relative;z-index:1">
+  <div class="login-bg"></div>
+  <div class="login-container" style="position:relative;z-index:2">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <a href="index.html">
+        <h1 style="font-family:var(--font-display);font-size:2.8rem;letter-spacing:5px">FORGE<span style="color:var(--gold)">.</span></h1>
+      </a>
+      <p style="color:var(--text-muted);margin-top:6px">Fitness Center Management</p>
+    </div>
+
+    <!-- Role Tabs -->
+    <div class="login-tabs">
+      <div class="login-tab active" data-role="admin">
+        🛡 Admin
+      </div>
+      <div class="login-tab" data-role="user">
+        👤 Member
+      </div>
+    </div>
+
+    <!-- Admin Form -->
+    <div id="admin-form-wrap" class="login-form-wrap">
+      <div class="login-form-title">ADMIN LOGIN</div>
+      <div class="admin-hint">
+        Demo credentials — Username: <strong>admin</strong> &nbsp;|&nbsp; Password: <strong>forge2024</strong>
+      </div>
+      <form id="admin-form" novalidate>
+        <div class="form-group">
+          <label for="admin-user">Username</label>
+          <input type="text" id="admin-user" class="form-control" placeholder="admin" autocomplete="username" />
+          <span id="admin-user-err" class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="admin-pass">Password</label>
+          <input type="password" id="admin-pass" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+          <span id="admin-pass-err" class="form-error"></span>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px">
+          Access Dashboard →
+        </button>
+      </form>
+    </div>
+
+    <!-- User Form -->
+    <div id="user-form-wrap" class="login-form-wrap hidden">
+      <div class="login-form-title">MEMBER LOGIN</div>
+      <div class="admin-hint">
+        Demo: username <strong>rahul</strong> &nbsp;|&nbsp; password <strong>forge123</strong>
+      </div>
+      <form id="user-form" novalidate>
+        <div class="form-group">
+          <label for="user-username">Username</label>
+          <input type="text" id="user-username" class="form-control" placeholder="Your username" autocomplete="username" />
+          <span id="user-user-err" class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="user-pass">Password</label>
+          <input type="password" id="user-pass" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+          <span id="user-pass-err" class="form-error"></span>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px">
+          Enter Members Portal →
+        </button>
+      </form>
+    </div>
+
+    <div style="text-align:center;margin-top:24px">
+      <a href="index.html" style="color:var(--text-muted);font-size:0.85rem;transition:var(--transition)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">← Back to Website</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

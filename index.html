@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORGE FITNESS — Premium Gym & Wellness Center</title>
+  <meta name="description" content="Chennai's premier fitness destination. World-class trainers, state-of-the-art equipment, and personalized programs." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader" class="page-loader">
+  <div class="loader-ring"></div>
+  <div style="font-family:var(--font-display);letter-spacing:4px;color:var(--gold)">FORGE</div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu hidden">
+  <button id="mobile-menu-close" class="mobile-menu-close">✕</button>
+  <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#requirements">Facilities</a>
+  <a href="#testimonials">Members</a>
+  <a href="#contact">Contact</a>
+  <a href="login.html" style="color:var(--gold)">Login →</a>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">FORGE<span>.</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#requirements">Facilities</a>
+    <a href="#testimonials">Members</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+    <a href="login.html" class="btn btn-gold btn-sm">Join Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Chennai's Premier Fitness Club</span>
+      </div>
+      <h1 class="hero-headline">
+        <span>FORGE</span><br>
+        <span style="color:var(--gold)">YOUR</span><br>
+        <span>BEST</span><br>
+        <span style="color:var(--gold)">SELF</span>
+      </h1>
+      <p class="hero-sub">
+        World-class equipment, expert trainers, and science-backed programs to help you achieve your peak physical potential — all under one roof.
+      </p>
+      <div class="hero-cta">
+        <a href="login.html" class="btn btn-gold btn-lg">Start Training →</a>
+        <a href="#services" class="btn btn-ghost btn-lg">Explore Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">2,400+</div>
+          <div class="hero-stat-label">Active Members</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">24</div>
+          <div class="hero-stat-label">Expert Trainers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">8 Yrs</div>
+          <div class="hero-stat-label">Of Excellence</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orbit float-anim">
+        <div class="hero-orbit-dot"></div>
+      </div>
+      <div class="hero-circle">
+        <div class="hero-circle-inner">⚡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Our Programs</span>
+      <h2 class="section-title">WORLD-CLASS <span class="gold-text">TRAINING</span></h2>
+      <div class="divider divider-center"></div>
+      <p class="section-sub">From cardio blasts to strength foundations — every program is engineered to deliver real, measurable results.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">🏃</div>
+        <div class="service-name">CARDIO ZONE</div>
+        <p class="service-desc">High-intensity cardio programs designed to torch calories, improve endurance, and elevate your cardiovascular health.</p>
+        <div class="service-features">
+          <span class="service-tag">Treadmill</span>
+          <span class="service-tag">HIIT</span>
+          <span class="service-tag">Cycling</span>
+          <span class="service-tag">Rowing</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">🏋️</div>
+        <div class="service-name">STRENGTH LAB</div>
+        <p class="service-desc">Build raw power and sculpted muscle with our comprehensive free weights area and progressive overload programming.</p>
+        <div class="service-features">
+          <span class="service-tag">Free Weights</span>
+          <span class="service-tag">Power Racks</span>
+          <span class="service-tag">Olympic Lifting</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-icon">🎯</div>
+        <div class="service-name">PERSONAL TRAINING</div>
+        <p class="service-desc">One-on-one sessions with certified trainers who design personalized programs around your unique goals and body.</p>
+        <div class="service-features">
+          <span class="service-tag">Custom Plan</span>
+          <span class="service-tag">Nutrition</span>
+          <span class="service-tag">Progress Tracking</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">🧘</div>
+        <div class="service-name">YOGA & MIND</div>
+        <p class="service-desc">Restore balance, improve flexibility, and sharpen mental clarity through our guided yoga and mindfulness sessions.</p>
+        <div class="service-features">
+          <span class="service-tag">Hatha</span>
+          <span class="service-tag">Vinyasa</span>
+          <span class="service-tag">Meditation</span>
+          <span class="service-tag">Breathwork</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">🥗</div>
+        <div class="service-name">DIET & NUTRITION</div>
+        <p class="service-desc">Certified nutritionists craft meal plans aligned with your fitness goals — whether you're cutting, bulking, or maintaining.</p>
+        <div class="service-features">
+          <span class="service-tag">Meal Plans</span>
+          <span class="service-tag">Macros Tracking</span>
+          <span class="service-tag">Supplements</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-icon">🥊</div>
+        <div class="service-name">FUNCTIONAL FITNESS</div>
+        <p class="service-desc">Dynamic, movement-based training that builds real-world strength, agility, and coordination for everyday life.</p>
+        <div class="service-features">
+          <span class="service-tag">CrossFit</span>
+          <span class="service-tag">Kettlebells</span>
+          <span class="service-tag">Battle Ropes</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Membership Plans</span>
+      <h2 class="section-title">SIMPLE, <span class="gold-text">TRANSPARENT</span> PRICING</h2>
+      <div class="divider divider-center"></div>
+      <p class="section-sub">Choose the plan that fits your commitment level. Upgrade anytime — no hidden fees, no fine print.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal delay-1">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">₹1,499</div>
+        <div class="pricing-period">per month · billed monthly</div>
+        <ul class="pricing-features">
+          <li class="active"><span class="pricing-check">✓</span> Full Gym Access</li>
+          <li class="active"><span class="pricing-check">✓</span> Cardio Equipment</li>
+          <li class="active"><span class="pricing-check">✓</span> Locker & Shower</li>
+          <li class="active"><span class="pricing-check">✓</span> App Booking</li>
+          <li><span class="pricing-x">✗</span> Personal Trainer</li>
+          <li><span class="pricing-x">✗</span> Diet Consultation</li>
+        </ul>
+        <a href="login.html" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+      </div>
+
+      <div class="pricing-card popular reveal delay-2">
+        <div class="pricing-popular-tag">Most Popular</div>
+        <div class="pricing-plan">Pro</div>
+        <div class="pricing-price">₹3,999</div>
+        <div class="pricing-period">per quarter · save 11%</div>
+        <ul class="pricing-features">
+          <li class="active"><span class="pricing-check">✓</span> Full Gym Access</li>
+          <li class="active"><span class="pricing-check">✓</span> All Equipment</li>
+          <li class="active"><span class="pricing-check">✓</span> Locker & Shower</li>
+          <li class="active"><span class="pricing-check">✓</span> App Booking</li>
+          <li class="active"><span class="pricing-check">✓</span> 2 PT Sessions/mo</li>
+          <li class="active"><span class="pricing-check">✓</span> Diet Consultation</li>
+        </ul>
+        <a href="login.html" class="btn btn-gold" style="width:100%;justify-content:center">Join Now →</a>
+      </div>
+
+      <div class="pricing-card reveal delay-3">
+        <div class="pricing-plan">Elite</div>
+        <div class="pricing-price">₹11,999</div>
+        <div class="pricing-period">per year · save 33%</div>
+        <ul class="pricing-features">
+          <li class="active"><span class="pricing-check">✓</span> Full Gym Access</li>
+          <li class="active"><span class="pricing-check">✓</span> All Equipment</li>
+          <li class="active"><span class="pricing-check">✓</span> Locker & Shower</li>
+          <li class="active"><span class="pricing-check">✓</span> Priority Booking</li>
+          <li class="active"><span class="pricing-check">✓</span> Unlimited PT</li>
+          <li class="active"><span class="pricing-check">✓</span> Full Nutrition Plan</li>
+        </ul>
+        <a href="login.html" class="btn btn-outline" style="width:100%;justify-content:center">Go Elite</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── REQUIREMENTS / FACILITIES ─── -->
+<section class="requirements" id="requirements">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Our Facilities</span>
+      <h2 class="section-title">BUILT FOR <span class="gold-text">CHAMPIONS</span></h2>
+      <div class="divider divider-center"></div>
+      <p class="section-sub">Every detail of Forge is engineered for one purpose: getting you the best possible results.</p>
+    </div>
+    <div class="req-grid">
+
+      <div class="req-card reveal delay-1">
+        <div class="req-icon">🏋️</div>
+        <div class="req-title">EQUIPMENT</div>
+        <div class="req-items">
+          <span>20+ Commercial Treadmills</span>
+          <span>Olympic Free Weights (up to 200 kg)</span>
+          <span>Cable & Machine Circuit (30 stations)</span>
+          <span>Functional Rig & Battle Ropes</span>
+          <span>Assault Bikes & Rowers</span>
+          <span>Stretching & Recovery Zone</span>
+        </div>
+      </div>
+
+      <div class="req-card reveal delay-2">
+        <div class="req-icon">👨‍🏫</div>
+        <div class="req-title">EXPERT TRAINERS</div>
+        <div class="req-items">
+          <span>All trainers NSCA / ACE Certified</span>
+          <span>Specialists in Strength, Cardio, Yoga</span>
+          <span>Dedicated Women's Fitness Coaches</span>
+          <span>Sports Performance Specialists</span>
+          <span>Rehab & Injury Prevention Experts</span>
+        </div>
+      </div>
+
+      <div class="req-card reveal delay-3">
+        <div class="req-icon">🥗</div>
+        <div class="req-title">DIET PLANS</div>
+        <div class="req-items">
+          <span>Custom Macro Planning by RDs</span>
+          <span>Vegetarian & Vegan Options</span>
+          <span>Keto, Paleo, and IF Support</span>
+          <span>Supplement Guidance</span>
+          <span>Meal Prep Workshops</span>
+        </div>
+      </div>
+
+      <div class="req-card reveal delay-1">
+        <div class="req-icon">🧼</div>
+        <div class="req-title">HYGIENE & SAFETY</div>
+        <div class="req-items">
+          <span>Deep-cleaned 3× daily</span>
+          <span>UV-C Equipment Sanitization</span>
+          <span>First Aid & AED Stations</span>
+          <span>24/7 CCTV Surveillance</span>
+          <span>Certified Safety Officers On-Site</span>
+        </div>
+      </div>
+
+      <div class="req-card reveal delay-2">
+        <div class="req-icon">💳</div>
+        <div class="req-title">MEMBERSHIP PERKS</div>
+        <div class="req-items">
+          <span>No Joining Fee for Annual Plans</span>
+          <span>Free Guest Pass (1/month)</span>
+          <span>Complimentary Locker Rental</span>
+          <span>Access to Online Training App</span>
+          <span>Member Referral Rewards</span>
+        </div>
+      </div>
+
+      <div class="req-card reveal delay-3">
+        <div class="req-icon">🛁</div>
+        <div class="req-title">AMENITIES</div>
+        <div class="req-items">
+          <span>Premium Changing Rooms</span>
+          <span>Hot & Cold Showers</span>
+          <span>Steam Room & Sauna</span>
+          <span>Free Wi-Fi Throughout</span>
+          <span>Healthy Juice & Protein Bar</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Member Stories</span>
+      <h2 class="section-title">REAL PEOPLE, <span class="gold-text">REAL RESULTS</span></h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card reveal delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I lost 18 kg in 5 months. The trainers at Forge genuinely care about your progress — they don't just watch you lift, they coach you to move better."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Rahul Verma</div>
+            <div class="testimonial-role">Member since 2022 · Yearly Plan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The nutrition consultation alone was worth the membership. My energy levels are through the roof and I've finally hit a sub-3hr marathon."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">K</div>
+          <div>
+            <div class="testimonial-name">Kavitha Raman</div>
+            <div class="testimonial-role">Member since 2023 · Elite Plan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best gym in Chennai, hands down. The equipment is always maintained, the staff is professional, and the atmosphere is incredible."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Aditya Kumar</div>
+            <div class="testimonial-role">Member since 2021 · Pro Plan</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">VISIT <span class="gold-text">FORGE</span></h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal delay-1">
+        <h3>READY TO START?</h3>
+        <p>Walk in, call us, or send a message. Our team is available 7 days a week to answer your questions and get you started.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <small>Address</small>
+            <span>12 Anna Salai, Nungambakkam, Chennai — 600 006</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <small>Phone</small>
+            <span>+91 98765 43210</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div class="contact-detail-text">
+            <small>Email</small>
+            <span>hello@forgefitness.in</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <small>Hours</small>
+            <span>Mon–Sat: 5 AM – 11 PM &nbsp;|&nbsp; Sun: 6 AM – 9 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal delay-2">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" class="form-control" placeholder="Your full name" />
+            <span id="c-name-err" class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" class="form-control" placeholder="you@email.com" />
+            <span id="c-email-err" class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <select id="c-subject" class="form-control">
+              <option value="">Select a subject</option>
+              <option>Membership Enquiry</option>
+              <option>Personal Training</option>
+              <option>Diet Consultation</option>
+              <option>Group Classes</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" class="form-control" rows="4" placeholder="Tell us about your fitness goals..."></textarea>
+            <span id="c-msg-err" class="form-error"></span>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px">FORGE<span style="color:var(--gold)">.</span></div>
+      <p>Chennai's premier fitness destination, built for serious athletes and motivated beginners alike. Start your transformation today.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#services">Cardio Zone</a></li>
+        <li><a href="#services">Strength Lab</a></li>
+        <li><a href="#services">Personal Training</a></li>
+        <li><a href="#services">Yoga & Mind</a></li>
+        <li><a href="#services">Nutrition</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Membership</h4>
+      <ul>
+        <li><a href="#pricing">Monthly Plan</a></li>
+        <li><a href="#pricing">Quarterly Plan</a></li>
+        <li><a href="#pricing">Annual Plan</a></li>
+        <li><a href="login.html">Member Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#requirements">Facilities</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="login.html">Admin Login</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Forge Fitness Pvt. Ltd. All rights reserved.</p>
+    <p style="color:var(--gold)">⚡ Built for Champions</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
